@@ -75,14 +75,13 @@ h2{font-size:clamp(2.6rem,6vw,3.6rem)}
 .portada-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
 .portada .firma{width:min(100%,440px);margin-bottom:1.6rem}
 .sub{font-family:var(--display);font-weight:700;font-size:1.7rem;letter-spacing:.18em;color:var(--teal);margin:.4rem 0 1.6rem}
-.portada blockquote{margin:0 0 1.6rem;font-family:var(--display);font-size:clamp(1.9rem,3.6vw,2.5rem);line-height:1.15;font-weight:400;letter-spacing:.03em}
-.portada blockquote em{font-style:normal;color:var(--rose)}
+.portada blockquote{margin:0;font-family:var(--display);font-size:clamp(1.5rem,2.8vw,1.95rem);line-height:1.2;font-weight:400;letter-spacing:.03em}
 .acciones{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 .95rem/1 var(--body);padding:13px 20px;border-radius:999px;border:1.5px solid var(--ink);cursor:pointer;background:none;color:var(--ink)}
 .btn.lleno{background:var(--ink);color:var(--paper)}
 .btn:hover{transform:translateY(-1px)}
 .lamina{margin:0;position:relative}
-.lamina img{width:100%;border-radius:6px 6px 120px 6px;box-shadow:var(--shadow)}
+.lamina img{width:100%;box-shadow:var(--shadow)}
 .lamina figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:8px}
 .servicios{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,5vw,48px);padding-block:18px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
 .servicios span{font-size:.88rem;padding:6px 14px;border-radius:999px;background:var(--paper-2)}
@@ -211,19 +210,11 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
     <div class="portada-grid">
       <div>
         <h1><span class="firma" role="img" aria-label="Guadalupe Giani"></span></h1>
-        <blockquote>Cada historia tiene un mundo adentro. <em>Exploremos juntos</em> la magia de cada cuento.</blockquote>
-        <p class="lede">Ilustraciones digitales para libros infantiles, desde Buenos Aires para editoriales y autores de todas partes.</p>
-        <div class="acciones" style="margin-top:22px">
-          <a class="btn lleno" href="#galeria">Ver ilustraciones</a>
-          <a class="btn" href="#contacto">Trabajemos juntos</a>
-        </div>
+        <blockquote>Cada historia tiene un mundo adentro. Exploremos juntos la magia de cada cuento.</blockquote>
       </div>
       <figure class="lamina">
         <img src="img/img3.webp" width="560" height="392" alt="Un niño de pelo rubio sentado sobre una piedra junto a un zorro, rodeados de plantas turquesas y lilas a la orilla del agua.">
       </figure>
-    </div>
-    <div class="servicios" aria-label="Formatos">
-      <span>Libros álbum</span><span>Libros de texto</span><span>Portadas</span><span>Calendarios</span><span>Planners</span>
     </div>
   </div>
 
