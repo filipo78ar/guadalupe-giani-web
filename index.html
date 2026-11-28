@@ -41,7 +41,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--body)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 :focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:4px}
 .wrap{max-width:1160px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
 h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.06em;line-height:1.05;text-wrap:balance;margin:0}
@@ -225,14 +225,14 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
         <div>
           <span class="eyebrow">Galería</span>
           <h2>Mundos ilustrados</h2>
-          <p class="lede">Color, naturaleza, animales y esos lugares que quedan justo entre lo fantástico y lo real. Tocá una imagen para verla grande.</p>
+          <p class="lede">Color, naturaleza, animales y esos lugares que quedan justo entre lo fantástico y lo real.</p>
         </div>
         <div class="filtros" role="group" aria-label="Filtrar galería">
           <button aria-pressed="true" data-f="todo">Todo</button>
           <button aria-pressed="false" data-f="personajes">Personajes</button>
           <button aria-pressed="false" data-f="escenas">Escenas y cuentos</button>
           <button aria-pressed="false" data-f="naturaleza">Flora y fauna</button>
-          <button aria-pressed="false" data-f="otros">Otros: paisajes y dibujos</button>
+          <button aria-pressed="false" data-f="otros">Otros</button>
         </div>
       </div>
       <div class="muro" id="muro"></div>
@@ -308,7 +308,7 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
 </footer>
 
 <dialog id="visor" aria-label="Ilustración ampliada">
-  <figure><img id="v-img" alt=""><figcaption id="v-cap"></figcaption></figure>
+  <figure><img id="v-img" alt=""></figure>
   <button class="v-ctrl v-prev" id="v-prev" aria-label="Anterior">‹</button>
   <button class="v-ctrl v-next" id="v-next" aria-label="Siguiente">›</button>
   <button class="v-ctrl v-cerrar" id="v-cerrar" aria-label="Cerrar">×</button>
@@ -355,9 +355,9 @@ document.querySelectorAll('.filtros button').forEach(btn=>btn.addEventListener('
   muro.querySelectorAll('button').forEach(x=>x.hidden=!(filtro==='todo'||x.dataset.cat===filtro));
 }));
 const visibles=()=>[...muro.querySelectorAll('button:not([hidden])')].map(b=>+b.dataset.i);
-const visor=document.getElementById('visor'),vImg=document.getElementById('v-img'),vCap=document.getElementById('v-cap');
+const visor=document.getElementById('visor'),vImg=document.getElementById('v-img');
 let actual=0;
-function mostrar(i){actual=i;const o=OBRAS[i];vImg.src=`img/${o[0]}.webp`;vImg.alt=o[2];vCap.textContent=o[2];}
+function mostrar(i){actual=i;const o=OBRAS[i];vImg.src=`img/${o[0]}.webp`;vImg.alt=o[2];}
 function abrir(i){mostrar(i);if(!visor.open)visor.showModal();}
 function mover(d){const v=visibles();const p=v.indexOf(actual);mostrar(v[(p+d+v.length)%v.length]);}
 document.getElementById('v-prev').onclick=()=>mover(-1);
