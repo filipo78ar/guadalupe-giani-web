@@ -159,6 +159,8 @@ section{padding-block:clamp(56px,9vw,104px)}
 .canal .fila{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .canal strong{font-size:clamp(1.1rem,2.6vw,1.45rem);font-weight:600;user-select:all;overflow-wrap:anywhere}
 .canal a{text-decoration:none}
+.canal .ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .canal a:hover{text-decoration:underline}
 .copiar{font:600 .8rem var(--body);background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
 .encargo{margin-top:22px;font-size:.95rem;opacity:.85}
@@ -279,18 +281,12 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
       <div>
         <span class="eyebrow">Contacto</span>
         <h2>Trabajemos juntos ilustrando mundos</h2>
-        <p class="lede">Contame de tu proyecto y te respondo con una propuesta.</p>
+        <p class="lede">Contame de tu proyecto.</p>
         <div class="canal">
-          <small>E-mail</small>
-          <div class="fila"><strong id="mail">guadalupegiani@gmail.com</strong><button class="copiar" id="copiar" type="button">Copiar</button></div>
+          <div class="fila"><span class="sr">E-mail</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><strong id="mail">guadalupegiani@gmail.com</strong><button class="copiar" id="copiar" type="button">Copiar</button></div>
         </div>
         <div class="canal">
-          <small>Instagram</small>
-          <div class="fila"><strong><a href="https://www.instagram.com/guadagiani" target="_blank" rel="noopener">@guadagiani</a></strong></div>
-        </div>
-        <div class="encargo">
-          Para un presupuesto ayuda saber:
-          <ul><li>El formato (libro álbum, portada, calendario…)</li><li>Cuántas ilustraciones y en qué tamaño</li><li>La fecha de entrega</li></ul>
+          <div class="fila"><span class="sr">Instagram</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><strong><a href="https://www.instagram.com/guadagiani" target="_blank" rel="noopener">@guadagiani</a></strong></div>
         </div>
       </div>
       <figure><img src="img/contact.webp" width="600" height="560" alt="Ilustración de un niño leyendo un libro abierto del que brotan flores y hojas."></figure>
