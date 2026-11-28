@@ -119,12 +119,18 @@ section{padding-block:clamp(56px,9vw,104px)}
 
 /* ---------- vista de un libro ---------- */
 .lv-cab{background:var(--c);color:var(--tx)}
-.lv-cab .wrap{padding-block:28px 36px;display:grid;gap:8px}
+.lv-cab .wrap{padding-block:8px 36px;display:grid;gap:8px}
 .lv-cab .eyebrow{color:var(--tx);opacity:.8}
 .lv-cab h2{font-size:clamp(3rem,8vw,5rem)}
 .lv-cab .lede{color:var(--tx);opacity:.9;margin:0}
 .lv-cab .rol{margin:0;font-size:.9rem;opacity:.75}
-.volver{justify-self:start;font-weight:600;font-size:.95rem;text-decoration:none;background:rgba(255,255,255,.85);padding:8px 14px;border-radius:999px;margin-bottom:10px}
+.lv-barra{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:15;background:var(--c);border-bottom:1px solid rgba(0,0,0,.08)}
+.lv-barra .wrap{display:flex;align-items:center;gap:14px;min-height:52px}
+.lv-titulo{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.05em;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;opacity:0;transition:opacity .2s}
+.lv-barra.pegada .lv-titulo{opacity:1}
+.volver{flex:none;font-weight:600;font-size:.95rem;text-decoration:none;background:rgba(255,255,255,.9);padding:7px 14px;border-radius:999px}
+.lv-abrir{all:unset;cursor:zoom-in;display:block;border-radius:4px;max-width:100%}
+.lv-abrir:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .lv-paginas{display:grid;gap:clamp(16px,3vw,32px);padding-block:clamp(24px,5vw,48px);max-width:1000px}
 .lv-paginas figure{margin:0;display:flex;justify-content:center}
 .lv-paginas img{border-radius:4px;box-shadow:var(--shadow);max-height:88vh;width:auto;height:auto}
@@ -352,15 +358,21 @@ document.querySelectorAll('.filtros button').forEach(btn=>btn.addEventListener('
 }));
 const visibles=()=>[...muro.querySelectorAll('button:not([hidden])')].map(b=>+b.dataset.i);
 const visor=document.getElementById('visor'),vImg=document.getElementById('v-img');
-let actual=0;
-function mostrar(i){actual=i;const o=OBRAS[i];vImg.src=`img/${o[0]}.webp`;vImg.alt=o[2];}
-function abrir(i){mostrar(i);if(!visor.open)visor.showModal();}
-function mover(d){const v=visibles();const p=v.indexOf(actual);mostrar(v[(p+d+v.length)%v.length]);}
+// lista: [{src,alt}] que se recorre con las flechas (galería o páginas de un libro)
+let lista=[],actual=0;
+function mostrar(i){actual=i;vImg.src=lista[i].src;vImg.alt=lista[i].alt;}
+function abrirLista(l,i){lista=l;mostrar(i);if(!visor.open)visor.showModal();}
+function abrir(i){const v=visibles();abrirLista(v.map(k=>({src:`img/${OBRAS[k][0]}.webp`,alt:OBRAS[k][2]})),v.indexOf(i));}
+function mover(d){mostrar((actual+d+lista.length)%lista.length);}
 document.getElementById('v-prev').onclick=()=>mover(-1);
 document.getElementById('v-next').onclick=()=>mover(1);
 document.getElementById('v-cerrar').onclick=()=>visor.close();
 visor.addEventListener('click',e=>{if(e.target===visor)visor.close()});
 visor.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')mover(-1);if(e.key==='ArrowRight')mover(1);});
+// deslizar con el dedo en el celular
+let tx=null;
+visor.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+visor.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)mover(dx<0?1:-1);tx=null});
 
 const LIBROS=[
   {"s":"principito","tipo":"Planner","t":"El Principito","d":"Editorial Penguin Random House – Sudamericana","c":"#bfe3d9","rol":"Planner ilustrado: tapa e interiores.","tapa":[399,560],"p":[[570,800],[799,745],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[559,798],[565,799],[560,800],[560,800],[800,1143],[800,1143]]},
@@ -388,15 +400,19 @@ function mostrarLibro(slug){
   const ant=LIBROS[(i-1+LIBROS.length)%LIBROS.length],sig=LIBROS[(i+1)%LIBROS.length];
   vista.style.setProperty('--c',l.c);
   const n=parseInt(l.c.slice(1),16),lum=(0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255));vista.style.setProperty('--tx',lum<150?'#ffffff':'#0b3364');
-  vista.innerHTML=`<div class="lv-cab"><div class="wrap">
-      <a class="volver" href="#publicaciones">← Publicaciones</a>
+  vista.innerHTML=`<div class="lv-barra"><div class="wrap"><a class="volver" href="#publicaciones">← Publicaciones</a><span class="lv-titulo">${l.t}</span></div></div>
+    <div class="lv-cab"><div class="wrap">
       <span class="eyebrow">${l.tipo}</span><h2>${l.t}</h2><p class="lede">${l.d}</p><p class="rol">${l.rol}</p>
     </div></div>
-    <div class="wrap lv-paginas">${l.p.map((d,k)=>`<figure><img src="img/libros/${l.s}/${String(k+1).padStart(2,'0')}.webp" width="${d[0]}" height="${d[1]}" alt="${l.t}, imagen ${k+1} de ${l.p.length}" ${k>1?'loading="lazy"':''}></figure>`).join('')}</div>
+    <div class="wrap lv-paginas">${l.p.map((d,k)=>`<figure><button type="button" class="lv-abrir" data-k="${k}" aria-label="Ampliar imagen ${k+1} de ${l.p.length}"><img src="img/libros/${l.s}/${String(k+1).padStart(2,'0')}.webp" width="${d[0]}" height="${d[1]}" alt="${l.t}, imagen ${k+1} de ${l.p.length}" ${k>1?'loading="lazy"':''}></button></figure>`).join('')}</div>
     <nav class="wrap lv-nav" aria-label="Otros libros">
       <a href="#libro-${ant.s}"><small>Anterior</small>${ant.t}</a>
       <a href="#libro-${sig.s}" class="sig"><small>Siguiente</small>${sig.t}</a>
     </nav>`;
+  const paginas=l.p.map((d,k)=>({src:`img/libros/${l.s}/${String(k+1).padStart(2,'0')}.webp`,alt:`${l.t}, imagen ${k+1} de ${l.p.length}`}));
+  vista.querySelectorAll('.lv-abrir').forEach(b=>b.addEventListener('click',()=>abrirLista(paginas,+b.dataset.k)));
+  const barra=vista.querySelector('.lv-barra'),cab=vista.querySelector('.lv-cab');
+  new IntersectionObserver(([e])=>barra.classList.toggle('pegada',!e.isIntersecting),{rootMargin:'-120px 0px 0px 0px'}).observe(cab.querySelector('h2'));
 }
 function ruta(){
   const h=location.hash.slice(1);
