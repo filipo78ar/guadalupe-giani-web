@@ -6,7 +6,7 @@
 <link rel="icon" href="img/leaf.png">
 <meta property="og:title" content="Guadalupe Giani · Ilustradora">
 <meta property="og:description" content="Ilustraciones digitales para libros infantiles. Buenos Aires.">
-<meta property="og:image" content="img/img3.webp">
+<meta property="og:image" content="img/portada/02-caballo-azul-entre-flores-y-montanas-nevadas.webp">
 <title>Guadalupe Giani</title>
 <meta name="description" content="Guadalupe Giani, ilustradora de libros infantiles en Buenos Aires. Libros álbum, portadas, calendarios y planners.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,41 +71,53 @@ h2{font-size:clamp(2.6rem,6vw,3.6rem)}
 }
 
 /* ---------- portada ---------- */
-.portada{padding-block:clamp(28px,6vw,64px) 0}
-.portada-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
-.portada .firma{width:min(100%,440px);margin-bottom:1.6rem}
-.sub{font-family:var(--display);font-weight:700;font-size:1.7rem;letter-spacing:.18em;color:var(--teal);margin:.4rem 0 1.6rem}
-.portada blockquote{margin:0;font-family:var(--display);font-size:clamp(1.5rem,2.8vw,1.95rem);line-height:1.2;font-weight:400;letter-spacing:.03em}
+/* título centrado, dos ilustraciones y la frase debajo, como en la web original */
+.portada{padding-block:clamp(36px,7vw,80px) 0;text-align:center}
+.portada h1{display:grid;justify-items:center;gap:6px}
+.portada .firma{width:min(86%,460px)}
+.sub{display:block;font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,2.4vw,1.55rem);letter-spacing:.28em;color:var(--ink)}
+.portada .fila{margin-top:clamp(20px,3vw,32px)}
+.portada blockquote{margin:clamp(22px,3vw,32px) auto 0;font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.35;font-weight:700;letter-spacing:.08em}
+.portada blockquote span{display:block}
 .acciones{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 .95rem/1 var(--body);padding:13px 20px;border-radius:999px;border:1.5px solid var(--ink);cursor:pointer;background:none;color:var(--ink)}
 .btn.lleno{background:var(--ink);color:var(--paper)}
 .btn:hover{transform:translateY(-1px)}
-.lamina{margin:0;position:relative}
-.lamina img{width:100%;box-shadow:var(--shadow)}
-.lamina figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:8px}
 .servicios{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,5vw,48px);padding-block:18px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
 .servicios span{font-size:.88rem;padding:6px 14px;border-radius:999px;background:var(--paper-2)}
-@media (max-width:760px){.portada-grid{grid-template-columns:1fr}.lamina{order:-1}}
 
 /* ---------- galería ---------- */
 section{padding-block:clamp(56px,9vw,104px)}
 .cabecera{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .cabecera > div:first-child{display:grid;gap:10px}
-.filtros{display:flex;gap:6px;flex-wrap:wrap}
-.filtros button{font:500 .9rem var(--body);color:var(--ink);background:none;border:1.5px solid var(--line);padding:7px 14px;border-radius:999px;cursor:pointer}
-.filtros button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--paper)}
-.muro{columns:3 280px;column-gap:16px}
-.muro button{all:unset;display:block;break-inside:avoid;margin-bottom:16px;cursor:zoom-in;border-radius:6px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+/* botones de la galería: letra del menú sobre una pincelada */
+.filtros{display:flex;gap:2px 4px;flex-wrap:wrap}
+.filtros button{position:relative;isolation:isolate;font:700 1.6rem/1 var(--display);letter-spacing:.06em;color:var(--ink);background:none;border:0;padding:8px 16px 10px;cursor:pointer}
+.filtros button::before{content:"";position:absolute;inset:0 -6px;z-index:-1;background:var(--mint);opacity:0;transform:rotate(-1.5deg) scaleX(.85);transition:opacity .2s,transform .25s;
+  -webkit-mask:var(--pincel) center/100% 100% no-repeat;mask:var(--pincel) center/100% 100% no-repeat}
+.filtros button:nth-child(even)::before{transform:rotate(1.5deg) scaleX(.85) scaleY(-1)}
+.filtros button:hover::before{opacity:.7;transform:rotate(-1.5deg)}
+.filtros button:nth-child(even):hover::before{transform:rotate(1.5deg) scaleY(-1)}
+.filtros button[aria-pressed="true"]{color:#fff}
+.filtros button[aria-pressed="true"]::before{background:var(--teal);opacity:1;transform:rotate(-1.5deg)}
+.filtros button:nth-child(even)[aria-pressed="true"]::before{transform:rotate(1.5deg) scaleY(-1)}
+:root{--pincel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 60' preserveAspectRatio='none'%3E%3Cpath d='M6 22l8-8c36-4 86-1 136-5 30-2 60-1 76-3l6 4-8 3 12 3-8 4 10 5-9 4 7 5-10 4 8 5-12 4c-32 3-72 1-112 4-30 2-70 4-94 1l-8-5 4-5-8-5 6-5-7-5z'/%3E%3Cpath d='M22 9c40-4 100-5 150-4l-150 6z' opacity='.55'/%3E%3Cpath d='M40 54c40-2 100-3 150-2-50 3-100 4-150 4z' opacity='.5'/%3E%3Cpath d='M60 30h120' stroke='%23000' stroke-opacity='0' /%3E%3C/svg%3E")}
+/* muro: filas que llenan el ancho; cada imagen ocupa un ancho proporcional a su forma
+   (una horizontal junto a una vertical queda ~2/3 y ~1/3) */
+.muro{display:grid;gap:14px}
+.muro .fila,.portada .fila{display:flex;gap:14px}
+.muro .hueco{flex-basis:0}
+.muro button{all:unset;display:block;flex-basis:0;min-width:0;cursor:zoom-in;overflow:hidden;position:relative;background:var(--paper-2)}
 .muro button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
-.muro img{width:100%;height:auto;transition:transform .5s}
+.muro img,.portada .fila img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.portada .fila figure{margin:0;flex-basis:0;min-width:0}
 .muro button:hover img{transform:scale(1.03)}
-.muro .tag{position:absolute;left:10px;bottom:10px;font:600 .72rem var(--body);letter-spacing:.08em;text-transform:uppercase;background:var(--card);color:var(--ink);padding:4px 10px;border-radius:999px;opacity:0;transition:opacity .2s}
-.muro button:hover .tag,.muro button:focus-visible .tag{opacity:1}
+@media (max-width:560px){.muro,.muro .fila,.portada .fila{gap:8px}}
 
 /* ---------- publicaciones ---------- */
 #publicaciones{background:var(--paper-2)}
 .estante{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
-.libro{background:var(--card);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s}
+.libro{background:var(--card);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s}
 .libro:hover{transform:translateY(-3px)}
 .tapa{aspect-ratio:4/3;background:var(--c);position:relative;overflow:hidden}
 .tapa img{position:absolute;inset:0;margin:auto;height:84%;width:auto;max-width:84%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22));transition:transform .35s}
@@ -128,11 +140,11 @@ section{padding-block:clamp(56px,9vw,104px)}
 .lv-titulo{font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.05em;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;opacity:0;transition:opacity .2s}
 .lv-barra.pegada .lv-titulo{opacity:1}
 .volver{flex:none;font-weight:600;font-size:.95rem;text-decoration:none;background:rgba(255,255,255,.9);padding:7px 14px;border-radius:999px}
-.lv-abrir{all:unset;cursor:zoom-in;display:block;border-radius:4px;max-width:100%}
+.lv-abrir{all:unset;cursor:zoom-in;display:block;max-width:100%}
 .lv-abrir:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 .lv-paginas{display:grid;gap:clamp(16px,3vw,32px);padding-block:clamp(24px,5vw,48px);max-width:1000px}
 .lv-paginas figure{margin:0;display:flex;justify-content:center}
-.lv-paginas img{border-radius:4px;box-shadow:var(--shadow);max-height:88vh;width:auto;height:auto}
+.lv-paginas img{box-shadow:var(--shadow);max-height:88vh;width:auto;height:auto}
 .lv-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:8px 56px;max-width:1000px}
 .lv-nav a{display:grid;gap:2px;text-decoration:none;padding:16px 18px;border:1.5px solid var(--line);border-radius:8px;font-family:var(--display);font-weight:700;font-size:1.6rem;letter-spacing:.04em;line-height:1.1}
 .lv-nav a:hover{border-color:var(--teal)}
@@ -181,7 +193,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1100px);max-height:94vh;color:#fff}
 dialog::backdrop{background:rgba(8,18,34,.88)}
 dialog figure{margin:0;display:grid;gap:10px;justify-items:center}
-dialog img{max-height:80vh;width:auto;border-radius:4px}
+dialog img{max-height:80vh;width:auto}
 dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
 .v-ctrl{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:1.4rem;cursor:pointer}
 .v-prev{left:max(12px,env(safe-area-inset-left,0px))}.v-next{right:max(12px,env(safe-area-inset-right,0px))}
@@ -207,15 +219,9 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
 
 <main>
   <div class="portada wrap" id="inicio">
-    <div class="portada-grid">
-      <div>
-        <h1><span class="firma" role="img" aria-label="Guadalupe Giani"></span></h1>
-        <blockquote>Cada historia tiene un mundo adentro. Exploremos juntos la magia de cada cuento.</blockquote>
-      </div>
-      <figure class="lamina">
-        <img src="img/img3.webp" width="560" height="392" alt="Un niño de pelo rubio sentado sobre una piedra junto a un zorro, rodeados de plantas turquesas y lilas a la orilla del agua.">
-      </figure>
-    </div>
+    <h1><span class="firma" role="img" aria-label="Guadalupe Giani, ilustrando mundos"></span></h1>
+    <div class="fila" id="portada-fotos"></div>
+    <blockquote><span>Cada historia tiene un mundo adentro. Exploremos juntos la magia de cada cuento.</span><span>Ilustraciones digitales para libros infantiles.</span></blockquote>
   </div>
 
   <section id="galeria">
@@ -225,13 +231,7 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
           <span class="eyebrow">Galería</span>
           <h2>Mundos ilustrados</h2>
         </div>
-        <div class="filtros" role="group" aria-label="Filtrar galería">
-          <button aria-pressed="true" data-f="todo">Todo</button>
-          <button aria-pressed="false" data-f="personajes">Personajes</button>
-          <button aria-pressed="false" data-f="escenas">Escenas y cuentos</button>
-          <button aria-pressed="false" data-f="naturaleza">Flora y fauna</button>
-          <button aria-pressed="false" data-f="otros">Otros</button>
-        </div>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar galería"></div>
       </div>
       <div class="muro" id="muro"></div>
     </div>
@@ -305,53 +305,56 @@ dialog figcaption{font-size:.95rem;text-align:center;padding-inline:16px}
   <button class="v-ctrl v-cerrar" id="v-cerrar" aria-label="Cerrar">×</button>
 </dialog>
 
+<script src="galeria-datos.js"></script>
 <script>
-const OBRAS=[
-  ["img22","personajes","Niña con las manos en las mejillas, mirando hacia arriba en una noche azul.",565,799],
-  ["img2","escenas","Un oso entre montañas nevadas y un jardín de flores rosas y turquesas.",800,509],
-  ["img4","personajes","Mujer con flores rosas en el pelo, sobre fondo rosado.",533,800],
-  ["img14","naturaleza","Zorro sentado entre hojas verdes.",800,800],
-  ["img6","escenas","Dos niñas junto a un árbol de flores sobre fondo amarillo.",533,800],
-  ["img28","naturaleza","Ballenas nadando bajo plantas acuáticas.",1599,1111],
-  ["img5","personajes","Niña preparando una torta en una cocina violeta.",533,800],
-  ["img16","naturaleza","Árbol de flores rosas sobre una isla de pasto.",1599,1131],
-  ["img11","personajes","Niño con un pincel bajo un arcoíris, de “El arcoíris sin colores”.",552,800],
-  ["img15","escenas","Una niña en un barco con velas sobre el mar.",799,490],
-  ["img27","naturaleza","Colibrí volando entre flores lilas.",799,538],
-  ["img24","escenas","Escena nocturna en azules profundos con un personaje entre hojas.",1024,667],
-  ["img29","personajes","Niña pelirroja abrazando una manzana roja.",509,800],
-  ["img8","naturaleza","Campo de dientes de león bajo el sol.",789,800],
-  ["img17","escenas","“El tigre rosa”: un tigre rosa en la selva.",606,799],
-  ["img30","escenas","Una familia en la cocina con plantas y un gato.",800,509],
-  ["img31","naturaleza","Oso hormiguero caminando entre flores blancas.",799,609],
-  ["img1","escenas","Abuela y nieta caminando por un sendero de flores.",799,571],
-  ["otros2","otros","Paisaje: casas de techo rojo entre colinas de arbustos lilas y verdes.",560,800],
-  ["otros1","otros","Dibujo en tinta: mujer sentada entre ramas, mirando una mariposa.",560,800],
-  ["otros3","otros","Paisaje: un muelle sobre agua quieta en tonos celestes.",560,467],
-  ["otros4","otros","Dibujo: un benteveo posado en una rama.",560,392],
-  ["otros36","otros","Dibujo en lápiz: una mano en pose de meditación sobre la rodilla.",560,800],
-  ["otros0","otros","Dibujo: hoja de ginkgo en tonos ocres.",560,392],
-];
-const ETIQ={personajes:"Personajes",escenas:"Escenas y cuentos",naturaleza:"Flora y fauna",otros:"Otros"};
-const muro=document.getElementById('muro');
-OBRAS.forEach(([f,cat,alt,w,h],i)=>{
-  const b=document.createElement('button');b.dataset.cat=cat;b.dataset.i=i;b.setAttribute('aria-label','Ampliar: '+alt);
-  b.innerHTML=`<img src="img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${alt.replace(/"/g,'&quot;')}"><span class="tag">${ETIQ[cat]}</span>`;
-  b.addEventListener('click',()=>abrir(i));muro.appendChild(b);
+// ---------- galería: las imágenes vienen de galeria-datos.js (carpetas de herramientas/galeria.js) ----------
+const muro=document.getElementById('muro'),filtrosEl=document.getElementById('filtros');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+// Arma filas que llenan el ancho. Cada imagen crece en proporción a su forma (ancho/alto),
+// así todas las de una fila tienen la misma altura: una horizontal + una vertical ≈ 2/3 + 1/3.
+function armarFilas(cont,fotos,crear,minimo){
+  cont.innerHTML='';let fila=[],suma=0;
+  const cerrar=ultima=>{
+    if(!fila.length)return;
+    const f=document.createElement('div');f.className='fila';
+    fila.forEach(([el,r])=>{el.style.flexGrow=r;el.style.aspectRatio=r;f.appendChild(el)});
+    // la última fila incompleta no se estira: un hueco ocupa lo que falta
+    if(ultima&&suma<minimo){const h=document.createElement('span');h.className='hueco';h.style.flexGrow=minimo-suma;f.appendChild(h)}
+    cont.appendChild(f);fila=[];suma=0;
+  };
+  fotos.forEach((p,i)=>{const r=p.w/p.h;fila.push([crear(p,i),r]);suma+=r;if(suma>=minimo)cerrar(false)});
+  cerrar(true);
+}
+// cuántas "proporciones" entran por fila según el ancho de pantalla
+const minimoFila=()=>innerWidth>=900?1.9:innerWidth>=560?1.35:.9;
+
+let cat=GALERIA[0];
+function pintarGaleria(){
+  armarFilas(muro,cat.fotos,(p,i)=>{
+    const b=document.createElement('button');b.setAttribute('aria-label','Ampliar: '+p.alt);
+    b.innerHTML=`<img src="${p.src}" width="${p.w}" height="${p.h}" loading="lazy" alt="${esc(p.alt)}">`;
+    b.addEventListener('click',()=>abrirLista(cat.fotos,i));return b;
+  },minimoFila());
+}
+// las de la portada van siempre juntas en una sola fila
+function pintarPortada(){
+  document.getElementById('portada-fotos').innerHTML=PORTADA.map(p=>
+    `<figure style="flex-grow:${p.w/p.h};aspect-ratio:${p.w/p.h}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}"></figure>`).join('');
+}
+GALERIA.forEach(c=>{
+  const btn=document.createElement('button');btn.type='button';btn.textContent=c.nombre;btn.setAttribute('aria-pressed',c===cat);
+  btn.addEventListener('click',()=>{cat=c;filtrosEl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn));pintarGaleria()});
+  filtrosEl.appendChild(btn);
 });
-let filtro='todo';
-document.querySelectorAll('.filtros button').forEach(btn=>btn.addEventListener('click',()=>{
-  filtro=btn.dataset.f;
-  document.querySelectorAll('.filtros button').forEach(x=>x.setAttribute('aria-pressed',x===btn));
-  muro.querySelectorAll('button').forEach(x=>x.hidden=!(filtro==='todo'||x.dataset.cat===filtro));
-}));
-const visibles=()=>[...muro.querySelectorAll('button:not([hidden])')].map(b=>+b.dataset.i);
+pintarPortada();pintarGaleria();
+let minimoActual=minimoFila();
+addEventListener('resize',()=>{const m=minimoFila();if(m!==minimoActual){minimoActual=m;pintarGaleria()}});
+
 const visor=document.getElementById('visor'),vImg=document.getElementById('v-img');
 // lista: [{src,alt}] que se recorre con las flechas (galería o páginas de un libro)
 let lista=[],actual=0;
 function mostrar(i){actual=i;vImg.src=lista[i].src;vImg.alt=lista[i].alt;}
 function abrirLista(l,i){lista=l;mostrar(i);if(!visor.open)visor.showModal();}
-function abrir(i){const v=visibles();abrirLista(v.map(k=>({src:`img/${OBRAS[k][0]}.webp`,alt:OBRAS[k][2]})),v.indexOf(i));}
 function mover(d){mostrar((actual+d+lista.length)%lista.length);}
 document.getElementById('v-prev').onclick=()=>mover(-1);
 document.getElementById('v-next').onclick=()=>mover(1);

@@ -1,0 +1,11 @@
+{
+  "name": "herramientas-galeria",
+  "private": true,
+  "description": "Convierte las imágenes originales a webp y arma la lista de la galería.",
+  "scripts": {
+    "galeria": "node galeria.js"
+  },
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
