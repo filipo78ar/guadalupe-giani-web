@@ -322,10 +322,17 @@ function armarFilas(cont,fotos,crear,minimo){
     if(ultima&&suma<minimo){const h=document.createElement('span');h.className='hueco';h.style.flexGrow=minimo-suma;f.appendChild(h)}
     cont.appendChild(f);fila=[];suma=0;
   };
-  fotos.forEach((p,i)=>{const r=p.w/p.h;fila.push([crear(p,i),r]);suma+=r;if(suma>=minimo)cerrar(false)});
+  fotos.forEach((p,i)=>{
+    // "--fila": cortar antes; "--ancha": va sola de lado a lado, recortada a una franja apaisada
+    if(p.fila||p.ancha)cerrar(true);
+    const r=p.ancha?Math.max(p.w/p.h,ANCHA):p.w/p.h;
+    fila.push([crear(p,i),r]);suma+=r;
+    if(p.ancha){suma=Infinity;cerrar(false)}else if(suma>=minimo)cerrar(false);
+  });
   cerrar(true);
 }
 // cuántas "proporciones" entran por fila según el ancho de pantalla
+const ANCHA=2.4; // forma mínima (ancho/alto) de las imágenes "--ancha"
 const minimoFila=()=>innerWidth>=900?1.9:innerWidth>=560?1.35:.9;
 
 let cat=GALERIA[0];

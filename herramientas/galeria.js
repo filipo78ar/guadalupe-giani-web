@@ -12,6 +12,9 @@
 // - El orden lo da el número al principio del nombre: 01-..., 02-...
 // - El resto del nombre se usa como descripción de la imagen: "07-ballenas-nadando.jpg" → "Ballenas nadando".
 // - Una carpeta nueva dentro de galeria/ aparece sola como un botón más.
+// - "--ancha" al final del nombre: la imagen va sola, de lado a lado (se recorta arriba y abajo
+//   para que no quede altísima). Ej: "07-ballenas--ancha.jpg"
+// - "--fila" al final del nombre: la imagen empieza una fila nueva. Ej: "12-tigre--fila.jpg"
 // - Una misma imagen puede estar en "coleccion" y en otra categoría a la vez.
 
 const fs = require('fs');
@@ -33,8 +36,12 @@ const ETIQUETAS = {
 };
 
 const esImagen = f => /\.(jpe?g|png|webp|tiff?)$/i.test(f);
+// Marcas al final del nombre: "--ancha" (sola en una fila de todo el ancho) y "--fila" (empieza fila nueva).
+const MARCAS = /--(ancha|fila)/gi;
+const marcas = f => (path.parse(f).name.match(MARCAS) || []).map(m => m.slice(2).toLowerCase());
+const sinMarcas = nombre => nombre.replace(MARCAS, '');
 const descripcion = f => {
-  const t = path.parse(f).name.replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim();
+  const t = sinMarcas(path.parse(f).name).replace(/^\d+[-_ ]*/, '').replace(/[-_]+/g, ' ').trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
 };
 const etiqueta = carpeta =>
@@ -47,14 +54,16 @@ async function convertir(origenDir, destinoDir, urlBase) {
     .sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
   const lista = [];
   for (const f of archivos) {
-    const nombre = path.parse(f).name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    const nombre = sinMarcas(path.parse(f).name).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
       .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
     const info = await sharp(path.join(origenDir, f))
       .rotate()
       .resize(LADO_MAX, LADO_MAX, { fit: 'inside', withoutEnlargement: true })
       .webp({ quality: CALIDAD })
       .toFile(path.join(destinoDir, nombre));
-    lista.push({ src: `${urlBase}/${nombre}`, alt: descripcion(f), w: info.width, h: info.height });
+    const foto = { src: `${urlBase}/${nombre}`, alt: descripcion(f), w: info.width, h: info.height };
+    for (const m of marcas(f)) foto[m] = true;
+    lista.push(foto);
   }
   return lista;
 }
