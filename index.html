@@ -19,8 +19,8 @@
   --paper-2:#eef6f3;      /* fondo de bandas */
   --ink:#0b3364;          /* azul marino de su firma */
   --ink-soft:#4a5d78;
-  --teal:#2b8a84;         /* turquesa de sus paisajes */
-  --mint:#bfe3d9;
+  --teal:#99e0cc;         /* turquesa de sus paisajes */
+  --mint:#c0ebdf;
   --rose:#d9507a;         /* rosa de sus flores */
   --line:#d5e6e0;
   --card:#ffffff;
@@ -29,9 +29,9 @@
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gutter-l:max(16px,env(safe-area-inset-left,0px));
   --gutter-r:max(16px,env(safe-area-inset-right,0px));
-}
+} 
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0f1a2c;--paper-2:#14233a;--ink:#e6f0ee;--ink-soft:#a9bccb;--teal:#6cc7bd;--mint:#2a4a55;--rose:#f07fa2;--line:#25384f;--card:#16263e;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
+  --paper:#0f1a2c;--paper-2:#14233a;--ink:#e6f0ee;--ink-soft:#a9bccb;--teal:#6cc7bd;--mint:#538da0;--rose:#f07fa2;--line:#25384f;--card:#16263e;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0f1a2c;--paper-2:#14233a;--ink:#e6f0ee;--ink-soft:#a9bccb;--teal:#6cc7bd;--mint:#2a4a55;--rose:#f07fa2;--line:#25384f;--card:#16263e;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
 
@@ -120,8 +120,8 @@ section{padding-block:clamp(56px,9vw,104px)}
 .libro{background:var(--card);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .25s}
 .libro:hover{transform:translateY(-3px)}
 .tapa{aspect-ratio:4/3;background:var(--c);position:relative;overflow:hidden}
-.tapa img{position:absolute;inset:0;margin:auto;height:84%;width:auto;max-width:84%;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(0,0,0,.22));transition:transform .35s}
-.libro:hover .tapa img{transform:scale(1.04) rotate(-1deg)}
+.tapa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.libro:hover .tapa img{transform:scale(1.03)}
 .tapa .tipo{position:absolute;top:12px;left:12px;font:600 .7rem var(--body);letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.92);color:#0b3364;padding:4px 10px;border-radius:999px}
 .libro .txt{padding:16px 18px 18px;display:grid;gap:4px;flex:1}
 .libro h3{font-size:2rem}
@@ -374,15 +374,15 @@ visor.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true})
 visor.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)mover(dx<0?1:-1);tx=null});
 
 const LIBROS=[
-  {"s":"principito","tipo":"Planner","t":"El Principito","d":"Editorial Penguin Random House – Sudamericana","c":"#bfe3d9","rol":"Planner ilustrado: tapa e interiores.","tapa":[399,560],"p":[[570,800],[799,745],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[559,798],[565,799],[560,800],[560,800],[800,1143],[800,1143]]},
-  {"s":"ojala","tipo":"Libro","t":"Ojalá","d":"De Florencia Esses · Editorial Hola Chicos","c":"#f4c6cf","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[392,560],"p":[[501,716],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571]]},
-  {"s":"arcoiris","tipo":"Libro","t":"El arcoíris sin colores","d":"De Guadalupe Giani","c":"#2f5f7a","rol":"Libro álbum de autoría propia: texto e ilustraciones.","tapa":[397,560],"p":[[566,799],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,566]]},
-  {"s":"pajarito","tipo":"Libro","t":"El pajarito del arco iris","d":"De Juan Medina · Editorial TED","c":"#9a6fa3","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[412,560],"p":[[800,556],[533,800],[533,800],[800,600],[533,800],[533,800],[800,600],[533,800],[533,800],[533,800],[533,800],[800,600],[533,800],[533,800]]},
-  {"s":"flores","tipo":"Calendario","t":"Flores nativas","d":"De Argentina · para Tienda Río de Luz","c":"#f2b8c4","rol":"Calendario de pared con flores nativas de Argentina.","tapa":[395,560],"p":[[782,799],[451,640],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566]]},
-  {"s":"micama","tipo":"Libro","t":"Mi cama espacial","d":"De Guadalupe Giani","c":"#a9dccf","rol":"Libro álbum de autoría propia: texto e ilustraciones.","tapa":[420,545],"p":[[617,800],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522]]},
-  {"s":"capi","tipo":"Libro","t":"Capi, Nube y el visitante","d":"De Maribel Ramírez · Editorial TED","c":"#2b5d78","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[420,420],"p":[[800,400],[800,400],[800,400],[799,679],[800,811],[799,796],[800,614],[799,791]]},
-  {"s":"fauna","tipo":"Calendario 2023","t":"Fauna nativa","d":"De Argentina · para Tienda Río de Luz","c":"#8e6aa0","rol":"Calendario de pared con fauna nativa de Argentina.","tapa":[420,550],"p":[[799,792],[611,800],[800,539],[800,584],[800,610],[800,466],[800,556],[800,500],[800,558],[800,566],[800,566]]},
-  {"s":"guardianes","tipo":"Libro · tapa","t":"Los guardianes de la barranca","d":"De Agustín Ferreyra · Editorial TED","c":"#efd08f","rol":"Ilustración de tapa.","tapa":[412,560],"p":[[580,799],[800,433]]}
+  {"s":"principito","tipo":"Planner","t":"El Principito","d":"Editorial Penguin Random House – Sudamericana","c":"#b8ddd3","rol":"Planner ilustrado: tapa e interiores.","tapa":[960,720],"p":[[570,800],[799,745],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[559,798],[565,799],[560,800],[560,800],[800,1143],[800,1143]]},
+  {"s":"ojala","tipo":"Libro","t":"Ojalá","d":"De Florencia Esses · Editorial Hola Chicos","c":"#f3b2b6","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[960,720],"p":[[501,716],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571],[800,571]]},
+  {"s":"arcoiris","tipo":"Libro","t":"El arcoíris sin colores","d":"De Guadalupe Giani","c":"#205d7b","rol":"Libro álbum de autoría propia: texto e ilustraciones.","tapa":[960,720],"p":[[566,799],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,560],[800,566]]},
+  {"s":"pajarito","tipo":"Libro","t":"El pajarito del arco iris","d":"De Juan Medina · Editorial TED","c":"#936691","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[960,720],"p":[[800,556],[533,800],[533,800],[800,600],[533,800],[533,800],[800,600],[533,800],[533,800],[533,800],[533,800],[800,600],[533,800],[533,800]]},
+  {"s":"flores","tipo":"Calendario","t":"Flores nativas","d":"De Argentina · para Tienda Río de Luz","c":"#f3b2b6","rol":"Calendario de pared con flores nativas de Argentina.","tapa":[960,720],"p":[[782,799],[451,640],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566],[800,566]]},
+  {"s":"micama","tipo":"Libro","t":"Mi cama espacial","d":"De Guadalupe Giani","c":"#b8ddd3","rol":"Libro álbum de autoría propia: texto e ilustraciones.","tapa":[960,720],"p":[[617,800],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522],[800,522]]},
+  {"s":"capi","tipo":"Libro","t":"Capi, Nube y el visitante","d":"De Maribel Ramírez · Editorial TED","c":"#205d7b","rol":"Libro álbum: tapa e ilustraciones interiores.","tapa":[960,720],"p":[[800,400],[800,400],[800,400],[799,679],[800,811],[799,796],[800,614],[799,791]]},
+  {"s":"fauna","tipo":"Calendario 2023","t":"Fauna nativa","d":"De Argentina · para Tienda Río de Luz","c":"#936691","rol":"Calendario de pared con fauna nativa de Argentina.","tapa":[960,720],"p":[[799,792],[611,800],[800,539],[800,584],[800,610],[800,466],[800,556],[800,500],[800,558],[800,566],[800,566]]},
+  {"s":"guardianes","tipo":"Libro · tapa","t":"Los guardianes de la barranca","d":"De Agustín Ferreyra · Editorial TED","c":"#eed291","rol":"Ilustración de tapa.","tapa":[960,720],"p":[[580,799],[800,433]]}
 ];
 const est=document.getElementById('estante');
 LIBROS.forEach(l=>{
